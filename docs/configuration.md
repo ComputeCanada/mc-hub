@@ -11,7 +11,7 @@ An example `configuration.json` is shown below.
   "auth_type": ["NONE"],
   "admins": [],
   "openstack_clouds": [
-    {"name": "Research Cloud", "auth_url": "https://cloud.example.org:5000/v3", "agent_pool_name": "research-agents"}
+    { "name": "Research Cloud", "auth_url": "https://cloud.example.org:5000/v3", "agent_pool_name": "research-agents" }
   ],
   "mchub_url": "https://mc-hub.example.com",
   "cors_allowed_origins": ["https://mc-hub.example.com"],
@@ -26,9 +26,7 @@ An example `configuration.json` is shown below.
   "dns_providers": {
     "cloudflare": {
       "environment_variables": {
-        "CLOUDFLARE_API_TOKEN": "EXAMPLE_TOKEN",
-        "CLOUDFLARE_ZONE_API_TOKEN": "EXAMPLE_TOKEN",
-        "CLOUDFLARE_DNS_API_TOKEN": "EXAMPLE_TOKEN"
+        "CLOUDFLARE_API_TOKEN": "EXAMPLE_TOKEN"
       }
     },
     "gcloud": {
@@ -120,9 +118,7 @@ Create the token and copy its value in the three environment variables. Here is 
 
 ```json
 {
-  "CLOUDFLARE_API_TOKEN": "EXAMPLE_TOKEN",
-  "CLOUDFLARE_ZONE_API_TOKEN": "EXAMPLE_TOKEN",
-  "CLOUDFLARE_DNS_API_TOKEN": "EXAMPLE_TOKEN"
+  "CLOUDFLARE_API_TOKEN": "EXAMPLE_TOKEN"
 }
 ```
 
@@ -399,7 +395,6 @@ Other workers can reuse `notifications.enqueue()` with their own event type,
 resource ID and JSON payload, committing it together with the associated state
 change. Additional event types use a basic Slack message with the event type, resource
 ID and optional payload `summary`; generic webhooks use the common event envelope. Cluster failure events are not enabled.
-
 
 ## Project notification destinations
 

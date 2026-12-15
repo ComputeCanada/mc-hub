@@ -30,8 +30,6 @@ BASE_CONFIGURATION = {
         "cf1": {
             "environment_variables": {
                 "CLOUDFLARE_API_TOKEN": "EXAMPLE_TOKEN",
-                "CLOUDFLARE_ZONE_API_TOKEN": "EXAMPLE_TOKEN",
-                "CLOUDFLARE_DNS_API_TOKEN": "EXAMPLE_TOKEN",
             },
         },
         "gcloud1": {

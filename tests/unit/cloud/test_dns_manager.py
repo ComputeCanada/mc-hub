@@ -26,8 +26,6 @@ def test_get_environment_variables_with_dns_provider():
 
     assert DnsManager("magic-castle.cloud").get_environment_variables() == {
         "CLOUDFLARE_API_TOKEN": "EXAMPLE_TOKEN",
-        "CLOUDFLARE_ZONE_API_TOKEN": "EXAMPLE_TOKEN",
-        "CLOUDFLARE_DNS_API_TOKEN": "EXAMPLE_TOKEN",
     }
     assert DnsManager("mc.ca").get_environment_variables() == {
         "GOOGLE_CREDENTIALS": "/home/mcu/credentials/gcloud-service-account.json",
