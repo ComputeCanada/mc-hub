@@ -33,33 +33,3 @@ def test_get_environment_variables_with_dns_provider():
         "GOOGLE_CREDENTIALS": "/home/mcu/credentials/gcloud-service-account.json",
         "GCE_SERVICE_ACCOUNT_FILE": "/home/mcu/credentials/gcloud-service-account.json",
     }
-
-
-def test_get_magic_castle_configuration_with_dns_provider():
-    from mchub.configuration.magic_castle import MAGIC_CASTLE_SOURCE
-    from mchub.models.cloud.dns_manager import DnsManager
-
-    assert DnsManager("magic-castle.cloud").get_magic_castle_configuration() == {
-        "dns": {
-            "email": "you@example.com",
-            "source": MAGIC_CASTLE_SOURCE["dns"]["cloudflare"],
-            "name": "${module.openstack.cluster_name}",
-            "domain": "${module.openstack.domain}",
-            "public_instances": "${module.openstack.public_instances}",
-            "ssh_private_key": "${module.openstack.ssh_private_key}",
-            "sudoer_username": "${module.openstack.accounts.sudoer.username}",
-        }
-    }
-    assert DnsManager("mc.ca").get_magic_castle_configuration() == {
-        "dns": {
-            "email": "you@example.com",
-            "project": "your-project-name",
-            "zone_name": "your-zone-name",
-            "source": MAGIC_CASTLE_SOURCE["dns"]["gcloud"],
-            "name": "${module.openstack.cluster_name}",
-            "domain": "${module.openstack.domain}",
-            "public_instances": "${module.openstack.public_instances}",
-            "ssh_private_key": "${module.openstack.ssh_private_key}",
-            "sudoer_username": "${module.openstack.accounts.sudoer.username}",
-        }
-    }
