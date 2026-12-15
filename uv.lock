@@ -557,7 +557,7 @@ wheels = [
 
 [[package]]
 name = "mchub"
-version = "16.4.1"
+version = "16.4.2"
 source = { editable = "." }
 dependencies = [
     { name = "boto3" },
