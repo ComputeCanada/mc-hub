@@ -28,21 +28,11 @@ BASE_CONFIGURATION = {
     },
     "dns_providers": {
         "cf1": {
-            "module": "cloudflare",
-            "magic_castle_configuration": {"email": "you@example.com"},
             "environment_variables": {
                 "CLOUDFLARE_API_TOKEN": "EXAMPLE_TOKEN",
-                "CLOUDFLARE_ZONE_API_TOKEN": "EXAMPLE_TOKEN",
-                "CLOUDFLARE_DNS_API_TOKEN": "EXAMPLE_TOKEN",
             },
         },
         "gcloud1": {
-            "module": "gcloud",
-            "magic_castle_configuration": {
-                "email": "you@example.com",
-                "project": "your-project-name",
-                "zone_name": "your-zone-name",
-            },
             "environment_variables": {
                 "GOOGLE_CREDENTIALS": "/home/mcu/credentials/gcloud-service-account.json",
                 "GCE_SERVICE_ACCOUNT_FILE": "/home/mcu/credentials/gcloud-service-account.json",

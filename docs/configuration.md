@@ -11,7 +11,7 @@ An example `configuration.json` is shown below.
   "auth_type": ["NONE"],
   "admins": [],
   "openstack_clouds": [
-    {"name": "Research Cloud", "auth_url": "https://cloud.example.org:5000/v3", "agent_pool_name": "research-agents"}
+    { "name": "Research Cloud", "auth_url": "https://cloud.example.org:5000/v3", "agent_pool_name": "research-agents" }
   ],
   "mchub_url": "https://mc-hub.example.com",
   "cors_allowed_origins": ["https://mc-hub.example.com"],
@@ -25,21 +25,11 @@ An example `configuration.json` is shown below.
   },
   "dns_providers": {
     "cloudflare": {
-      "magic_castle_configuration": {
-        "email": "you@example.com"
-      },
       "environment_variables": {
-        "CLOUDFLARE_API_TOKEN": "EXAMPLE_TOKEN",
-        "CLOUDFLARE_ZONE_API_TOKEN": "EXAMPLE_TOKEN",
-        "CLOUDFLARE_DNS_API_TOKEN": "EXAMPLE_TOKEN"
+        "CLOUDFLARE_API_TOKEN": "EXAMPLE_TOKEN"
       }
     },
     "gcloud": {
-      "magic_castle_configuration": {
-        "email": "you@example.com",
-        "project": "your-project-id",
-        "zone_name": "your-zone-name"
-      },
       "environment_variables": {
         "GOOGLE_CREDENTIALS": "/home/mcu/credentials/gcloud-key.json",
         "GCE_SERVICE_ACCOUNT_FILE": "/home/mcu/credentials/gcloud-key.json"
@@ -111,10 +101,6 @@ If `dns_provider` is **not provided**, MC Hub will disable the DNS module in Mag
 
 MC Hub supports two DNS providers: Cloudflare and Google cloud.
 
-### `dns_providers.cloudflare.magic_castle_configuration.email`
-
-Your email address. This email is used by Let's Encrypt to send important account notifications regarding your SSL certificate status.
-
 ### `dns_providers.cloudflare.environment_variables`
 
 According to [Magic Castle's documentation](https://github.com/ComputeCanada/magic_castle/tree/master/docs#612-cloudflare-api-token), you will need to create a custom API token in the [Cloudflare API tokens page](https://dash.cloudflare.com/profile/api-tokens).
@@ -132,23 +118,9 @@ Create the token and copy its value in the three environment variables. Here is 
 
 ```json
 {
-  "CLOUDFLARE_API_TOKEN": "EXAMPLE_TOKEN",
-  "CLOUDFLARE_ZONE_API_TOKEN": "EXAMPLE_TOKEN",
-  "CLOUDFLARE_DNS_API_TOKEN": "EXAMPLE_TOKEN"
+  "CLOUDFLARE_API_TOKEN": "EXAMPLE_TOKEN"
 }
 ```
-
-### `dns_providers.gcloud.magic_castle_configuration.email`
-
-Your email address. This email is used by Let's Encrypt to send important account notifications regarding your SSL certificate status.
-
-### `dns_providers.gcloud.magic_castle_configuration.project`
-
-The project ID of your Google Cloud project.
-
-### `dns_providers.gcloud.magic_castle_configuration.zone_name`
-
-The name of the Google Cloud managed zone.
 
 ### `dns_providers.gcloud.environment_variables`
 
@@ -423,7 +395,6 @@ Other workers can reuse `notifications.enqueue()` with their own event type,
 resource ID and JSON payload, committing it together with the associated state
 change. Additional event types use a basic Slack message with the event type, resource
 ID and optional payload `summary`; generic webhooks use the common event envelope. Cluster failure events are not enabled.
-
 
 ## Project notification destinations
 
